@@ -22,13 +22,13 @@ function drawKitty(g,w,h){const cx=w/2,cy=h*0.42,s=w/420;
  g.fillStyle='#ff4f9a';g.beginPath();g.arc(cx,cy+165*s,18*s,0,7);g.fill();}
 function build(){const DPR=Math.min(devicePixelRatio||1,1.5);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;
  const off=document.createElement('canvas');off.width=W;off.height=H;const g=off.getContext('2d');drawKitty(g,W,H);
- const d=g.getImageData(0,0,W,H).data;pts=[];const step=Math.max(4,Math.round(W/150));
+ const d=g.getImageData(0,0,W,H).data;pts=[];const step=Math.max(6,Math.round(W/95));
  const chars='HELLOKITTY01<>/#*+';
  for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){const k=(j*W+i)*4;if(d[k+3]>120)pts.push({tx:i,ty:j,r:d[k],g:d[k+1],b:d[k+2],x:Math.random()*W,y:H+Math.random()*H*.3,c:chars[Math.floor(Math.random()*chars.length)],d:Math.random()*2});}}
 build();addEventListener('resize',build);
 let t0=performance.now();
 function frame(now){const t=(now-t0)/1000;x.fillStyle='#1a0f16';x.fillRect(0,0,W,H);
- const fs=Math.max(9,W/130);x.font='bold '+fs+'px monospace';x.textAlign='center';
+ const fs=Math.max(11,W/85);x.font='bold '+fs+'px monospace';x.textAlign='center';
  for(const p of pts){const k=Math.min(1,Math.max(0,(t-p.d)/2.5)),e=1-Math.pow(1-k,3);
   const bob=Math.sin(t*2+p.tx*.01)*3*k;
   x.fillStyle=`rgb(${p.r},${p.g},${p.b})`;
