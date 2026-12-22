@@ -24,7 +24,7 @@ function build(){const DPR=Math.min(devicePixelRatio||1,1.5);W=cv.width=innerWid
  const off=document.createElement('canvas');off.width=W;off.height=H;const g=off.getContext('2d');drawKitty(g,W,H);
  const d=g.getImageData(0,0,W,H).data;pts=[];const step=Math.max(6,Math.round(W/95));
  const chars='HELLOKITTY01<>/#*+';
- for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){const k=(j*W+i)*4;if(d[k+3]>120)pts.push({tx:i,ty:j,r:d[k],g:d[k+1],b:d[k+2],x:Math.random()*W,y:H+Math.random()*H*.3,c:chars[Math.floor(Math.random()*chars.length)],d:Math.random()*2});}}
+ for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){const k=(j*W+i)*4;if(d[k+3]>120)pts.push({arm:(i>W*0.68&&j>H*0.52&&j<H*0.68),tx:i,ty:j,r:d[k],g:d[k+1],b:d[k+2],x:Math.random()*W,y:H+Math.random()*H*.3,c:chars[Math.floor(Math.random()*chars.length)],d:Math.random()*2});}}
 build();addEventListener('resize',build);
 let t0=performance.now();
 function frame(now){const t=(now-t0)/1000;x.fillStyle='#1a0f16';x.fillRect(0,0,W,H);
@@ -32,6 +32,13 @@ function frame(now){const t=(now-t0)/1000;x.fillStyle='#1a0f16';x.fillRect(0,0,W
  for(const p of pts){const k=Math.min(1,Math.max(0,(t-p.d)/2.5)),e=1-Math.pow(1-k,3);
   const bob=Math.sin(t*2+p.tx*.01)*3*k;
   x.fillStyle=`rgb(${p.r},${p.g},${p.b})`;
-  x.fillText(p.c,p.x+(p.tx-p.x)*e,p.y+(p.ty-p.y)*e+bob);}
+  let px=p.x+(p.tx-p.x)*e,py=p.y+(p.ty-p.y)*e+bob;
+  if(p.arm&&k>=1){const sx=W*0.68,sy=H*0.54,a=Math.sin(t*5)*0.35,dx=px-sx,dy=py-sy;
+   px=sx+dx*Math.cos(a)-dy*Math.sin(a);py=sy+dx*Math.sin(a)+dy*Math.cos(a);}
+  const sz=Math.max(5,W/95);x.fillRect(px-sz/2,py-sz/2,sz-1,sz-1);}
+ // pixel heart
+ if(t>3){const hs=(1+0.15*Math.sin(t*4))*W/420,hx=W*0.78,hy=H*0.30;
+  const rows=['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'];
+  x.fillStyle='#ff4f9a';rows.forEach((r,j)=>{[...r].forEach((ch,i)=>{if(ch==='X')x.fillRect(hx+(i-3)*16*hs,hy+(j-3)*16*hs,15*hs,15*hs);});});}
  requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
